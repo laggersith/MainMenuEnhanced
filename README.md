@@ -1,6 +1,6 @@
 # Main Menu Enhanced - Public Beta 0.8.2<img width="1650" height="36" alt="brief" src="https://github.com/user-attachments/assets/b274d3d3-4f15-4979-9c1a-9f3ada777c87" />
 
-Main Menu Enhanced is a cosmetic mod that adds more customization to the KSP2 main menu.
+Main Menu Enhanced is a cosmetic mod for Kerbal Space Program 2 that adds more customization to the KSP2 main menu.
 The menu is accessible via the main menu labeled, "Customization".
 
 
