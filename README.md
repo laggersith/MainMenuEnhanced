@@ -14,6 +14,35 @@ Clicking it will open a menu that has three tabs:
 
 Version 0.8.2 adds video capabilities and a new version string at the top right for the current KSP2 version.
 
+## Installation
+
+### Requirements
+- Kerbal Space Program 2 v0.2.2.0
+- BepInEx 5
+- SpaceWarp
+- UITK for KSP2
+
+### Instructions
+
+1. Install the required dependencies.
+2. Download Main Menu Enhanced from the Releases page.
+3. Extract the ZIP into your KSP2 installation directory.
+4. Launch KSP2.
+5. Select Customization from the main menu.
+
+## Adding Custom Backgrounds
+
+Supported file formats:
+- PNG
+- JPG / JPEG
+- MP4 (H.264)
+
+Open Customization > Backgrounds > Open Folder.
+
+Place your files inside the folder and select Refresh.
+
+# Roadmap
+
 Here is the current roadmap:
 <img width="2000" height="750" alt="BETA ROAD" src="https://github.com/user-attachments/assets/8254be6d-e49c-4931-b0ba-dcdababd5d20" />
 **0.8.2** has the baseline features, some of which may be unstable.
