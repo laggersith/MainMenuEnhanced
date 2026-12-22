@@ -39,7 +39,7 @@ cinematic background videos.
 - SpaceWarp
 - UITK for KSP2
 
-## Installation
+### Installation
 
 ### Vanilla KSP2
 
