@@ -5,6 +5,7 @@ The menu is accessible via the main menu labeled, "Customization".
 
 
 Clicking it will open a menu that has three tabs:
+
   **Performance** - Allows you to enable Frames per Second and Frame time
   
   **Appearance** - Has settings that changes the appearance of the FPS and Frame time text
