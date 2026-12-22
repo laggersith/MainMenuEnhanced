@@ -1,0 +1,14 @@
+{
+  "spec": "3.0",
+  "mod_id": "com.tyce.mainmenuenhanced.redux",
+  "name": "Main Menu Enhancements (Redux Test)",
+  "author": "laggersith",
+  "version": "0.9.1",
+  "description": "Custom menu backgrounds, video crossfades and a performance overlay. Includes three videos and three images.",
+  "main_assembly": "MainMenuEnhanced.Redux.dll",
+  "ksp2_version": {
+    "min": "*",
+    "max": "*"
+  },
+  "dependencies": []
+}

@@ -1,4 +1,4 @@
-﻿using UnityEngine.Video;
+using UnityEngine.Video;
 using System.IO;
 using System.Linq;
 using BepInEx;
@@ -8,8 +8,8 @@ using UnityEngine;
 namespace MainMenuEnhanced
 {
     [BepInPlugin("com.tyce.mainmenuenhanced",
-                 "Main Menu Enhanced",
-                 "0.8.2")]
+                 "Main Menu Enhancements",
+                 "0.9.1")]
 
     public class Plugin : BaseUnityPlugin
     {
@@ -650,7 +650,7 @@ namespace MainMenuEnhanced
         private void Start()
         {
             SpaceWarp.API.UI.MainMenu.RegisterMenuButton(
-                "Customization", () =>
+                "Main Menu Enhancements", () =>
                 {
                     menuFont = GUIFont(); tab = 0;
                     ShowDialog();
@@ -660,14 +660,14 @@ namespace MainMenuEnhanced
         }
 
         private KSP.Game.StartupFlow.LandingHUD titleHud;
-        private GameObject stockLabel;
+        private Behaviour stockLabel;
         private bool suppressed;
         private float titlePoll;
         private Texture2D titleLine, buildLine;
 
         private void RestoreTitle()
         {
-            if (suppressed && stockLabel) stockLabel.SetActive(true);
+            ReleaseStockVersion();
             stockLabel = null;
             titleHud = null;
             suppressed = false;
@@ -699,11 +699,39 @@ namespace MainMenuEnhanced
         }
 
         private bool titleVisible;
+        private void ReleaseStockVersion()
+        {
+            if (suppressed && stockLabel) stockLabel.enabled = true;
+            stockLabel = null;
+            suppressed = false;
+        }
+
+        private void HideStockVersion()
+        {
+            if (!stockLabel && Time.unscaledTime >= titlePoll)
+            {
+                titlePoll = Time.unscaledTime + .5f;
+                var ui = KSP.Game.GameManager.Instance?.Game?.UI;
+                if (!ui) return;
+                // Access the TMP label as a Behaviour without adding a TMP project reference.
+                stockLabel = typeof(KSP.Game.UIManager).GetField("TextVersionNumber")
+                    ?.GetValue(ui) as Behaviour;
+                suppressed = false;
+                if (stockLabel) Logger.LogInfo("Located UIManager.TextVersionNumber");
+            }
+            if (stockLabel && stockLabel.enabled)
+            {
+                stockLabel.enabled = false;
+                suppressed = true;
+            }
+        }
+
         private void TrackTitle()
         {
             titleVisible = titleHud && titleHud.isActiveAndEnabled;
             if (!titleVisible)
             {
+                if (stockLabel) ReleaseStockVersion();
                 if (Time.unscaledTime < titlePoll) return;
                 titlePoll = Time.unscaledTime + .5f;
                 // The game controls the stock label while leaving the landing screen.
@@ -722,25 +750,7 @@ namespace MainMenuEnhanced
                     Logger.LogInfo("Title screen build: " + build);
                 }
             }
-            if (!stockLabel && Time.unscaledTime >= titlePoll)
-            {
-                titlePoll = Time.unscaledTime + .5f;
-                stockLabel = GameObject.Find("UIVersionText");
-                if (!stockLabel)
-                {
-                    var field = typeof(KSP.Game.StartupFlow.LandingHUD).GetField("versionID",
-                        System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic |
-                        System.Reflection.BindingFlags.Public);
-                    stockLabel = field?.GetValue(titleHud) as GameObject;
-                }
-                if (stockLabel == titleHud.gameObject) stockLabel = null;
-                if (stockLabel) Logger.LogInfo("Found original title label: " + stockLabel.name);
-            }
-            if (stockLabel && stockLabel.activeSelf && titleLine && buildLine)
-            {
-                stockLabel.SetActive(false);
-                suppressed = true;
-            }
+            if (titleLine && buildLine) HideStockVersion();
         }
 
         // Each pair of digits is an x,y point. Spaces separate strokes.
@@ -942,24 +952,86 @@ namespace MainMenuEnhanced
         }
 
         // Seven rows of five dots per character.
+        private const string HeadingText = "Main Menu Enhancements";
+        private const string HeadingChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.-:!?";
         private static readonly int[][] Letters = {
-            new[]{15,16,16,14,1,1,30}, new[]{0,0,14,17,31,16,15},
-            new[]{4,4,31,4,4,4,3}, new[]{4,0,12,4,4,4,14},
-            new[]{0,0,30,17,17,17,17}, new[]{0,14,17,17,15,1,14},
-            new[]{0,0,15,16,14,1,30}, new[]{17,27,21,21,17,17,17},
-            new[]{0,0,17,17,17,17,15},
-            new[]{0,0,15,16,16,16,15}, new[]{0,0,14,17,17,17,14},
-            new[]{0,0,26,21,21,17,17}, new[]{0,0,31,2,4,8,31},
-            new[]{0,0,14,1,15,17,15}
+            new[]{14,17,17,31,17,17,17}, // A
+            new[]{30,17,17,30,17,17,30}, // B
+            new[]{15,16,16,16,16,16,15}, // C
+            new[]{30,17,17,17,17,17,30}, // D
+            new[]{31,16,16,30,16,16,31}, // E
+            new[]{31,16,16,30,16,16,16}, // F
+            new[]{15,16,16,23,17,17,15}, // G
+            new[]{17,17,17,31,17,17,17}, // H
+            new[]{14,4,4,4,4,4,14}, // I
+            new[]{7,2,2,2,2,18,12}, // J
+            new[]{17,18,20,24,20,18,17}, // K
+            new[]{16,16,16,16,16,16,31}, // L
+            new[]{17,27,21,21,17,17,17}, // M
+            new[]{17,25,25,21,19,19,17}, // N
+            new[]{14,17,17,17,17,17,14}, // O
+            new[]{30,17,17,30,16,16,16}, // P
+            new[]{14,17,17,17,21,18,13}, // Q
+            new[]{30,17,17,30,20,18,17}, // R
+            new[]{15,16,16,14,1,1,30}, // S
+            new[]{31,4,4,4,4,4,4}, // T
+            new[]{17,17,17,17,17,17,14}, // U
+            new[]{17,17,17,17,17,10,4}, // V
+            new[]{17,17,17,21,21,21,10}, // W
+            new[]{17,17,10,4,10,17,17}, // X
+            new[]{17,17,10,4,4,4,4}, // Y
+            new[]{31,1,2,4,8,16,31}, // Z
+            new[]{0,0,14,1,15,17,15}, // a
+            new[]{16,16,30,17,17,17,30}, // b
+            new[]{0,0,15,16,16,16,15}, // c
+            new[]{1,1,15,17,17,17,15}, // d
+            new[]{0,0,14,17,31,16,15}, // e
+            new[]{6,8,8,28,8,8,8}, // f
+            new[]{0,14,17,17,15,1,14}, // g
+            new[]{16,16,30,17,17,17,17}, // h
+            new[]{4,0,12,4,4,4,14}, // i
+            new[]{2,0,6,2,2,18,12}, // j
+            new[]{16,16,18,20,24,20,18}, // k
+            new[]{12,4,4,4,4,4,14}, // l
+            new[]{0,0,26,21,21,17,17}, // m
+            new[]{0,0,30,17,17,17,17}, // n
+            new[]{0,0,14,17,17,17,14}, // o
+            new[]{0,30,17,17,30,16,16}, // p
+            new[]{0,15,17,17,15,1,1}, // q
+            new[]{0,0,22,25,16,16,16}, // r
+            new[]{0,0,15,16,14,1,30}, // s
+            new[]{4,4,31,4,4,4,3}, // t
+            new[]{0,0,17,17,17,17,15}, // u
+            new[]{0,0,17,17,17,10,4}, // v
+            new[]{0,0,17,17,21,21,10}, // w
+            new[]{0,0,17,10,4,10,17}, // x
+            new[]{0,17,17,17,15,1,14}, // y
+            new[]{0,0,31,2,4,8,31}, // z
+            new[]{14,17,19,21,25,17,14}, // 0
+            new[]{4,12,4,4,4,4,14}, // 1
+            new[]{14,17,1,2,4,8,31}, // 2
+            new[]{30,1,1,14,1,1,30}, // 3
+            new[]{2,6,10,18,31,2,2}, // 4
+            new[]{31,16,30,1,1,17,14}, // 5
+            new[]{6,8,16,30,17,17,14}, // 6
+            new[]{31,1,2,4,8,8,8}, // 7
+            new[]{14,17,17,14,17,17,14}, // 8
+            new[]{14,17,17,15,1,2,12}, // 9
+            new[]{0,0,0,0,0,0,4}, // .
+            new[]{0,0,0,14,0,0,0}, // -
+            new[]{0,4,0,0,4,0,0}, // :
+            new[]{4,4,4,4,4,0,4}, // !
+            new[]{14,17,1,2,4,0,4}, // ?
         };
 
         private void Heading(float x, float y)
         {
             if (Event.current.type != EventType.Repaint) return;
             float step = scale * 3.2f;
-            foreach (char ch in "customization menu")
+            foreach (char ch in HeadingText)
             {
-                int glyph = "SetingsMucomza".IndexOf(ch);
+                int glyph = HeadingChars.IndexOf(ch);
+                if (glyph < 0 && !char.IsWhiteSpace(ch)) glyph = HeadingChars.IndexOf('?');
                 if (glyph >= 0)
                     for (int row = 0; row < 7; row++)
                         for (int col = 0; col < 5; col++)
@@ -1054,7 +1126,7 @@ namespace MainMenuEnhanced
                 Text(new Rect(r.x + 42 * s, r.y, r.width - 84 * s, r.height), size.Value + " px", 17, true);
             }
             float x = help + pad, span = w - x - 36 * s;
-            Text(new Rect(x, top + 10 * s, span, 40 * s), "MAIN MENU ENHANCED", 16);
+            Text(new Rect(x, top + 10 * s, span, 40 * s), "MAIN MENU ENHNCEMENTS", 16);
             Text(new Rect(x, top + 48 * s, span, 115 * s), hint, 16);
             Fill(new Rect(x, top + 172 * s, span, s), Line);
             if (tab == 2)
@@ -1074,6 +1146,9 @@ namespace MainMenuEnhanced
         }
     }
 }
+
+
+
 
 
 

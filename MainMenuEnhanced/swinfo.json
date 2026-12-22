@@ -1,13 +1,21 @@
 {
   "spec": "2.1",
   "mod_id": "com.tyce.mainmenuenhanced",
-  "name": "Main Menu Enhanced",
+  "name": "Main Menu Enhancements",
   "author": "laggersith",
-  "version": "0.8.2",
-  "description": "Enhancments to the KSP2 title screen, this mod gives users the ability to edit the background of the KSP2 title with pictures or videos of their own. 3 stock images and videos have been included but you are free to delete and/or add your own, happy customizing! Be sure to check the GitHub page for future updates.",
-  "ksp2_version": { "min": "*", "max": "*" },
+  "version": "0.9.1",
+  "description": "Custom menu backgrounds, video crossfades and a performance overlay. Includes three videos and three images.",
+  "ksp2_version": {
+    "min": "*",
+    "max": "*"
+  },
   "dependencies": [
-    { "id": "com.github.x606.spacewarp", "version": { "min": "*", "max": "*" } }
+    {
+      "id": "com.github.x606.spacewarp",
+      "version": {
+        "min": "*",
+        "max": "*"
+      }
+    }
   ]
 }
-
