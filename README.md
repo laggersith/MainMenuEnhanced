@@ -48,6 +48,6 @@ Here is the current roadmap:
 <img width="2000" height="750" alt="BETA ROAD" src="https://github.com/user-attachments/assets/8254be6d-e49c-4931-b0ba-dcdababd5d20" />
 **0.8.2** has the baseline features, some of which may be unstable.
 
-**1.0.0** will have more customization options relative to the current features.
+**1.0.0** will have stable components and more customization options relative to the current features.
 
 **1.1+** is planned to have more customization features that allow you to customize other aspect of the UI and a KSP2 title screen revamp.
