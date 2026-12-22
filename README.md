@@ -13,7 +13,7 @@ Clicking it will open a menu that has three tabs:
  **Backgrounds** - Has options to select videos or images as your background, also allows you to reset the background to the original KSP2 one and open the folder where all the backgrounds are stored.
 
 
-Version 0.8.2 adds video capabilities and a new version string at the top right for the current KSP2 version.
+Version 0.8 adds video capabilities and a new version string at the top right for the current KSP2 version.
 
 ## Installation
 
